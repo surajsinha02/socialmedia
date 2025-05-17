@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirvana - Where Moments Meet Memories</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6a0dad;
+            --secondary-color: #9932cc;
+            --accent-color: #ff6b6b;
+            --text-primary: #333333;
+            --text-secondary: #777777;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --header-bg: #ffffff;
+        }
+
+        .dark-mode {
+            --primary-color: #9932cc;
+            --secondary-color: #b87ce8;
+            --accent-color: #ff8585;
+            --text-primary: #f1f1f1;
+            --text-secondary: #b0b0b0;
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --card-bg: #2d2d2d;
+            --card-border: #444444;
+            --header-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.75rem;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .mood-item {
+            flex: 0 0 auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mood-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .mood-item.active {
+            border-color: var(--primary-color) !important;
+        }
+
+        .story-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 2px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .story-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .story-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid white;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ddd;
+        }
+
+        .story-username {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            text-align: center;
+            max-width: 70px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .post-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, background-color 0.3s, border-color 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-secondary);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .explore-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .explore-card:hover {
+            transform: scale(1.03);
+        }
+
+        .message-item {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .message-item:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .memory-category {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .memory-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .tool-card {
+            transition: transform 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .toggle {
+            position: relative;
+            width: 54px;
+            height: 28px;
+            background-color: #ccc;
+            border-radius: 28px;
+            cursor: pointer;
+        }
+
+        .toggle-active {
+            background-color: var(--primary-color);
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-active .toggle-knob {
+            transform: translateX(26px);
+        }
+
+        #darkModeToggle {
+            display: none;
+        }
+
+        #darkModeToggle:checked + .toggle {
+            background-color: var(--primary-color);
+        }
+
+        #darkModeToggle:checked + .toggle .toggle-knob {
+            transform: translateX(26px);
+        }
+
+        .section-title {
+            color: var(--text-primary);
+            position: relative;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-nav-toggle {
+                display: none;
+            }
+            .mobile-nav {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="pb-16">
+    <!-- Header -->
+    <header class="header py-3">
+        <div class="container">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="logo mr-8">Zirvana</h1>
+                    <p class="hidden md:block text-sm text-gray-500">Where Moments Meet Memories</p>
+                </div>
+                
+                <nav class="desktop-nav hidden md:flex space-x-6">
+                    <a href="#" class="nav-link active">Home</a>
+                    <a href="#" class="nav-link">Explore</a>
+                    <a href="#" class="nav-link">Messages</a>
+                    <a href="#" class="nav-link">Profile</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-1 md:space-x-3">
+                        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-search text-gray-500"></i>
+                        </button>
+                        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 relative">
+                            <i class="fas fa-bell text-gray-500"></i>
+                            <span class="absolute top-1 right-1 bg-red-500 rounded-full w-2 h-2"></span>
+                        </button>
+                        <div class="relative">
+                            <input type="checkbox" id="darkModeToggle" class="hidden" />
+                            <label for="darkModeToggle" class="toggle flex items-center">
+                                <span class="toggle-knob"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-purple-500 overflow-hidden flex items-center justify-center text-white">
+                        AM
+                    </div>
+                </div>
+                
+                <button class="mobile-nav-toggle p-2">
+                    <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-nav hidden pt-4 pb-2 space-y-2">
+                <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+                <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-800">Explore</a>
+                <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-800">Messages</a>
+                <a href="#" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-800">Profile</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container py-5">
+        <section class="mb-8">
+            <h2 class="section-title text-2xl mb-3">Your Mood</h2>
+            <div id="moodContainer" class="flex overflow-x-auto pb-3 space-x-4">
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😊</div>
+                <span class="text-sm">Happy</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😌</div>
+                <span class="text-sm">Calm</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😠</div>
+                <span class="text-sm">Angry</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😆</div>
+                <span class="text-sm">Excited</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😐</div>
+                <span class="text-sm">Neutral</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">🤔</div>
+                <span class="text-sm">Thoughtful</span>
+              </div>
+              <div class="mood-item flex flex-col items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                <div class="text-2xl mb-2">😴</div>
+                <span class="text-sm">Sleepy</span>
+              </div>
+            </div>
+          </section>
+          
+          <script>
+            const moods = document.querySelectorAll('.mood-item');
+            let selectedMood = null;
+          
+            moods.forEach(mood => {
+              mood.addEventListener('click', () => {
+                if (selectedMood === mood) {
+                  // Show all moods again
+                  moods.forEach(m => m.classList.remove('hidden'));
+                  selectedMood = null;
+                } else {
+                  // Hide others, show only selected
+                  moods.forEach(m => {
+                    m === mood ? m.classList.remove('hidden') : m.classList.add('hidden');
+                  });
+                  selectedMood = mood;
+                }
+              });
+            });
+          </script>
+          
+        Mood Status Bar
+       
+        <!-- Stories Section -->
+        <section class="mb-8">
+            <h2 class="section-title text-2xl">Stories</h2>
+            <div class="flex overflow-x-auto space-x-4 pb-2">
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            S
+                        </div>
+                    </div>
+                    <span class="story-username">Sarah</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            J
+                        </div>
+                    </div>
+                    <span class="story-username">John</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            E
+                        </div>
+                    </div>
+                    <span class="story-username">Emma</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            A
+                        </div>
+                    </div>
+                    <span class="story-username">Alex</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            M
+                        </div>
+                    </div>
+                    <span class="story-username">Maria</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            T
+                        </div>
+                    </div>
+                    <span class="story-username">Thomas</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="story-avatar">
+                        <div class="story-inner flex items-center justify-center text-white font-bold">
+                            L
+                        </div>
+                    </div>
+                    <span class="story-username">Lisa</span>
+                </div>
+            </div>
+        </section>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2">
+                <!-- Create Post Panel -->
+                <section class="mb-8">
+                    <div class="post-card p-4 mb-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-500 overflow-hidden flex items-center justify-center text-white">
+                                AM
+                            </div>
+                            <input type="text" placeholder="Share a moment..." class="ml-3 p-2 flex-grow bg-gray-100 dark:bg-gray-800 rounded-full px-4">
+                        </div>
+                        <div class="border-t border-gray-200 dark:border-gray-700 pt-3">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
+                                <div class="p-2">
+                                    <label class="block text-sm font-medium mb-1">Lifespan</label>
+                                    <select class="w-full p-2 bg-gray-100 dark:bg-gray-800 rounded">
+                                        <option>24 Hours</option>
+                                        <option>1 Week</option>
+                                        <option>Permanent</option>
+                                    </select>
+                                </div>
+                                <div class="p-2">
+                                    <label class="block text-sm font-medium mb-1">Visibility</label>
+                                    <select class="w-full p-2 bg-gray-100 dark:bg-gray-800 rounded">
+                                        <option>Public</option>
+                                        <option>Friends</option>
+                                        <option>Close Friends</option>
+                                    </select>
+                                </div>
+                                <div class="p-2 flex flex-col">
+                                    <label class="block text-sm font-medium mb-1">Reality Check</label>
+                                    <div class="flex items-center h-full">
+                                        <input type="checkbox" id="reality-check" class="mr-2">
+                                        <label for="reality-check" class="text-sm">Add Badge</label>
+                                    </div>
+                                </div>
+                                <div class="p-2">
+                                    <label class="block text-sm font-medium mb-1">Time Release</label>
+                                    <input type="time" class="w-full p-2 bg-gray-100 dark:bg-gray-800 rounded">
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-image text-teal-500"></i>
+                                    </button>
+                                    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-video text-blue-500"></i>
+                                    </button>
+                                    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-poll text-amber-500"></i>
+                                    </button>
+                                    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-map-marker-alt text-red-500"></i>
+                                    </button>
+                                </div>
+                                <button class="btn-primary px-4 py-2 rounded-full">Share</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Main Feed -->
+                <section class="mb-8">
+                    <h2 class="section-title text-2xl">Your Feed</h2>
+                    
+                    <div class="post-card mb-6">
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-green-500 overflow-hidden flex items-center justify-center text-white">
+                                    S
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="font-medium">Sarah Johnson</h3>
+                                    <span class="text-xs text-gray-500">24h • Friends Only</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-500">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="post-img bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-image fa-3x"></i>
+                        </div>
+                        <div class="p-4">
+                            <p class="mb-3">Found the most perfect coffee shop today! ☕ The ambiance was just right for getting some work done. #MoodyCafes #WorkRemotely</p>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex space-x-4">
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-heart text-red-500 mr-1"></i> 124
+                                    </span>
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-comment mr-1"></i> 18
+                                    </span>
+                                </div>
+                                <span class="text-xs text-gray-500">Posted 6 hours ago</span>
+                            </div>
+                            <div class="border-t border-gray-200 dark:border-gray-700 pt-3 flex space-x-4">
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-heart"></i>
+                                    <span>Like</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-comment"></i>
+                                    <span>Comment</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-share-square"></i>
+                                    <span>Share</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-card mb-6">
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-500 overflow-hidden flex items-center justify-center text-white">
+                                    J
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="font-medium">John Smith</h3>
+                                    <span class="text-xs text-gray-500">1 Week • Public</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-500">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="post-img bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-mountain fa-3x"></i>
+                        </div>
+                        <div class="p-4">
+                            <p class="mb-3">Summit reached! After 6 hours of hiking, the view was absolutely worth it. Remember to take time to appreciate life's journey. 🏔️ #MountainLife #ExploreMore</p>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex space-x-4">
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-heart text-red-500 mr-1"></i> 256
+                                    </span>
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-comment mr-1"></i> 42
+                                    </span>
+                                </div>
+                                <span class="text-xs text-gray-500">Posted 2 days ago</span>
+                            </div>
+                            <div class="border-t border-gray-200 dark:border-gray-700 pt-3 flex space-x-4">
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-heart"></i>
+                                    <span>Like</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-comment"></i>
+                                    <span>Comment</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-share-square"></i>
+                                    <span>Share</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-card">
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-amber-500 overflow-hidden flex items-center justify-center text-white">
+                                    E
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="font-medium">Emma Wilson</h3>
+                                    <span class="text-xs text-gray-500">Permanent • Close Friends</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="bg-teal-500 text-white text-xs px-2 py-1 rounded mr-2">Reality Check</span>
+                                <button class="text-gray-500">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="post-img bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-birthday-cake fa-3x"></i>
+                        </div>
+                        <div class="p-4">
+                            <p class="mb-3">My 30th birthday celebration! Feeling grateful for another year of growth, learning, and amazing friendships. Here's to new beginnings! 🎂 #BirthdayVibes #Grateful</p>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex space-x-4">
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-heart text-red-500 mr-1"></i> 312
+                                    </span>
+                                    <span class="flex items-center text-gray-500">
+                                        <i class="fas fa-comment mr-1"></i> 87
+                                    </span>
+                                </div>
+                                <span class="text-xs text-gray-500">Posted yesterday</span>
+                            </div>
+                            <div class="border-t border-gray-200 dark:border-gray-700 pt-3 flex space-x-4">
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-heart"></i>
+                                    <span>Like</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-comment"></i>
+                                    <span>Comment</span>
+                                </button>
+                                <button class="flex items-center justify-center space-x-1 flex-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
+                                    <i class="far fa-share-square"></i>
+                                    <span>Share</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="lg:col-span-1">
+                <!-- Explore Section -->
+                <section class="mb-8">
+                    <h2 class="section-title text-2xl">Explore by Mood</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="explore-card bg-gradient-to-br from-yellow-400 to-orange-500 h-32 flex items-center justify-center text-white font-bold rounded">
+                            Happy Moments
+                        </div>
+                        <div class="explore-card bg-gradient-to-br from-blue-400 to-indigo-600 h-32 flex items-center justify-center text-white font-bold rounded">
+                            Calm Spaces
+                        </div>
+                        <div class="explore-card bg-gradient-to-br from-red-400 to-pink-600 h-32 flex items-center justify-center text-white font-bold rounded">
+                            Passionate Ideas
+                        </div>
+                        <div class="explore-card bg-gradient-to-br from-green-400 to-teal-500 h-32 flex items-center justify-center text-white font-bold rounded">
+                            Inspired Moments
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold mb-3">Trending Topics</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-800 rounded">
+                                <div>
+                                    <span class="text-xs text-gray-500">Lifestyle</span>
+                                    <p class="font-medium">#MindfulMornings</p>
+                                </div>
+                                <span class="text-sm">4.2K posts</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-800 rounded">
+                                <div>
+                                    <span class="text-xs text-gray-500">Wellness</span>
+                                    <p class="font-medium">#SelfCareRoutine</p>
+                                </div>
+                                <span class="text-sm">3.7K posts</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-800 rounded">
+                                <div>
+                                    <span class="text-xs text-gray-500">Travel</span>
+                                    <p class="font-medium">#HiddenGems</p>
+                                </div>
+                                <span class="text-sm">2.9K posts</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Messaging System UI -->
+                <section class="mb-8">
+                    <h2 class="section-title text-2xl">Messages</h2>
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                        <div class="flex border-b border-gray-200 dark:border-gray-700">
+                            <button class="flex-1 py-2 px-3 bg-purple-100 dark:bg-purple-900 font-medium">Unread</button>
+                            <button class="flex-1 py-2 px-3 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800">Priority</button>
+                            <button class="flex-1 py-2 px-3 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800">Archived</button>
+                        </div>
+                        <div class="p-2">
+                            <div class="relative mb-3">
+                                <input type="text" placeholder="Search messages..." class="w-full p-2 pl-8 bg-gray-100 dark:bg-gray-800 rounded">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="message-item flex p-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+                                    <div class="w-10 h-10 rounded-full bg-blue-500 overflow-hidden flex items-center justify-center text-white">
+                                        J
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex justify-between">
+                                            <h4 class="font-medium">John Smith</h4>
+                                            <span class="text-xs text-gray-500">10m</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 truncate">Hey, are you going to the event tonight? Let me know...</p>
+                                    </div>
+                                </div>
+                                <div class="message-item flex p-3 rounded bg-purple-50 dark:bg-purple-900/20">
+                                    <div class="w-10 h-10 rounded-full bg-pink-500 overflow-hidden flex items-center justify-center text-white">
+                                        S
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex justify-between">
+                                            <h4 class="font-medium">Sarah Johnson</h4>
+                                            <span class="text-xs text-gray-500">1h</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-camera text-gray-400 mr-1 text-xs"></i>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400 truncate">Sent a disappearing photo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="message-item flex p-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+                                    <div class="w-10 h-10 rounded-full bg-green-500 overflow-hidden flex items-center justify-center text-white">
+                                        E
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex justify-between">
+                                            <h4 class="font-medium">Emma Wilson</h4>
+                                            <span class="text-xs text-gray-500">3h</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 truncate">Thanks for the recommendation! I loved that restaurant.</p>
+                                    </div>
+                                </div>
+                                <div class="message-item flex p-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+                                    <div class="w-10 h-10 rounded-full bg-amber-500 overflow-hidden flex items-center justify-center text-white">
+                                        A
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex justify-between">
+                                            <h4 class="font-medium">Alex Miller</h4>
+                                            <span class="text-xs text-gray-500">1d</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 truncate">Don't forget about our project meeting tomorrow at 3pm!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Profile & Memory Vault -->
+        <section class="mb-8 bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
+            <h2 class="section-title text-2xl">Your Memory Vault</h2>
+            <div class="mb-6">
+                <div class="flex flex-wrap items-center mb-4">
+                    <div class="w-20 h-20 rounded-full bg-purple-500 overflow-hidden flex items-center justify-center text-white text-2xl mr-4 mb-2 sm:mb-0">
+                        AM
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">Alex Miller</h3>
+                        <p class="text-gray-500">@alexmiller</p>
+                        <p class="text-sm mt-1">Capturing moments that matter. Adventure seeker.</p>
+                    </div>
+                    <div class="ml-auto mt-3 sm:mt-0">
+                        <button class="btn-primary px-4 py-2 rounded-full">Edit Profile</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap -mx-2">
+                    <div class="px-2 w-1/3 text-center">
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                            <p class="text-xl font-bold">234</p>
+                            <p class="text-sm text-gray-500">Moments</p>
+                        </div>
+                    </div>
+                    <div class="px-2 w-1/3 text-center">
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                            <p class="text-xl font-bold">15.2K</p>
+                            <p class="text-sm text-gray-500">Connections</p>
+                        </div>
+                    </div>
+                    <div class="px-2 w-1/3 text-center">
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                            <p class="text-xl font-bold">89%</p>
+                            <p class="text-sm text-gray-500">Authenticity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-lg font-semibold mb-3">Memory Categories</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="memory-category bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-clock text-blue-500 mr-2"></i>
+                        <h4 class="font-medium">Time Capsules</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Personal memories scheduled for future reveal.</p>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>8 items</span>
+                        <span>Next unlock: Dec 31</span>
+                    </div>
+                </div>
+                <div class="memory-category bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-star text-amber-500 mr-2"></i>
+                        <h4 class="font-medium">Life Events</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Major milestones and special occasions.</p>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>12 items</span>
+                        <span>Last updated: Aug 15</span>
+                    </div>
+                </div>
+                <div class="memory-category bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-lock text-purple-500 mr-2"></i>
+                        <h4 class="font-medium">Private Collection</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Personal memories only visible to you.</p>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>23 items</span>
+                        <span>Enhanced encryption</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <h3 class="text-lg font-semibold mb-3">Storage Usage</h3>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm">Used: 2.8 GB of 10 GB</span>
+                        <span class="text-sm">28%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                        <div class="bg-purple-600 h-2.5 rounded-full" style="width: 28%"></div>
+                    </div>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <div class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-1"></span>
+                            <span class="mr-3">Photos: 1.5 GB</span>
+                            <span class="w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                            <span class="mr-3">Videos: 0.8 GB</span>
+                            <span class="w-2 h-2 bg-amber-500 rounded-full mr-1"></span>
+                            <span>Stories: 0.5 GB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Creative Tools Panel -->
+        <section class="mb-8">
+            <h2 class="section-title text-2xl">Creative Tools</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="tool-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-robot text-purple-500 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold">AI Assistant</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Generate captions, enhance photos, and get content ideas personalized to your style.</p>
+                    <div class="space-y-2">
+                        <div class="p-2 bg-gray-100 dark:bg-gray-700 rounded text-sm flex items-center">
+                            <i class="fas fa-sparkles text-amber-500 mr-2"></i>
+                            <span>Caption Generator</span>
+                        </div>
+                        <div class="p-2 bg-gray-100 dark:bg-gray-700 rounded text-sm flex items-center">
+                            <i class="fas fa-wand-magic-sparkles text-blue-500 mr-2"></i>
+                            <span>Image Enhancer</span>
+                        </div>
+                        <div class="p-2 bg-gray-100 dark:bg-gray-700 rounded text-sm flex items-center">
+                            <i class="fas fa-lightbulb text-amber-500 mr-2"></i>
+                            <span>Content Ideas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tool-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-camera-retro text-blue-500 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold">AR Filters</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Express yourself with augmented reality filters ranging from fun to professional.</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="aspect-square bg-gradient-to-br from-pink-400 to-red-500 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="aspect-square bg-gradient-to-br from-blue-400 to-indigo-600 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="aspect-square bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="aspect-square bg-gradient-to-br from-teal-400 to-green-500 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="aspect-square bg-gradient-to-br from-purple-400 to-indigo-500 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center text-gray-400">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tool-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-palette text-green-500 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold">Creator Studio</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Advanced tools for content creation, editing, and professional publishing.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Video Editor</span>
+                            <span class="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-2 py-1 rounded">Premium</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mb-1">
+                            <div class="bg-green-500 h-1.5 rounded-full" style="width: 68%"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Sound Library</span>
+                            <span class="text-xs">1.2k tracks</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mb-1">
+                            <div class="bg-blue-500 h-1.5 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Template Gallery</span>
+                            <span class="text-xs">320 templates</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mb-1">
+                            <div class="bg-amber-500 h-1.5 rounded-full" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Features & Technical Architecture -->
+        <section class="mb-8 bg-gray-50 dark:bg-gray-900 p-6 rounded-lg">
+            <h2 class="section-title text-2xl">Key Features & Architecture</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Platform Features</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                            <div class="flex items-start">
+                                <div class="bg-purple-100 dark:bg-purple-900/20 p-2 rounded-full mr-3">
+                                    <i class="fas fa-hourglass-half text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Moment Mode</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Content disappears after 24 hours, encouraging authentic sharing without permanence anxiety.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 dark:bg-blue-900/20 p-2 rounded-full mr-3">
+                                    <i class="fas fa-clock text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Time-Release Content</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Schedule posts for future dates or create time capsules for yourself and friends.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                            <div class="flex items-start">
+                                <div class="bg-amber-100 dark:bg-amber-900/20 p-2 rounded-full mr-3">
+                                    <i class="fas fa-face-smile text-amber-600 dark:text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Mood Navigation</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Browse and filter content based on emotional states and preferences.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                            <div class="flex items-start">
+                                <div class="bg-green-100 dark:bg-green-900/20 p-2 rounded-full mr-3">
+                                    <i class="fas fa-shield-check text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Reality Check Badge</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Opt-in verification that content hasn't been heavily edited or AI-generated.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Technical Architecture</h3>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-medium mb-2">Tech Stack</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">React Native</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">WebSockets</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">GraphQL</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">MongoDB</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">Redis</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">AWS Lambda</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs">TensorFlow</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-medium mb-2">Security Features</h4>
+                        <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>End-to-end encryption for private messages</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Two-factor authentication</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Advanced content verification system</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Metadata scrubbing for private content</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">Performance Metrics</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-xs">App Load Time</span>
+                                    <span class="text-xs">1.2s</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full">
+                                    <div class="h-1.5 bg-green-500 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-xs">Feed Refresh</span>
+                                    <span class="text-xs">0.8s</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full">
+                                    <div class="h-1.5 bg-green-500 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-xs">Image Upload</span>
+                                    <span class="text-xs">2.4s</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full">
+                                    <div class="h-1.5 bg-amber-500 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 py-8">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Business Model</h3>
+                    <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-gem text-amber-500 mr-2"></i>
+                            <span>Premium Subscription Tiers</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-store text-blue-500 mr-2"></i>
+                            <span>Creator Marketplace</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-handshake text-green-500 mr-2"></i>
+                            <span>Brand Partnerships</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ad text-purple-500 mr-2"></i>
+                            <span>Unobtrusive Native Advertising</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Launch Roadmap</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-green-500 mr-2"></div>
+                                <h4 class="font-medium">Phase 1: Core Platform (Complete)</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 ml-6">Basic functionality, core user experience</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-blue-500 mr-2"></div>
+                                <h4 class="font-medium">Phase 2: Advanced Features (Current)</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 ml-6">Mood navigation, creator tools, AR integration</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-600 mr-2"></div>
+                                <h4 class="font-medium">Phase 3: Ecosystem Expansion</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 ml-6">API platform, developer tools, community events</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Connect With Us</h3>
+                    <div class="flex space-x-3 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-900/30">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-900/30">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-900/30">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-900/30">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-medium text-sm mb-2">Subscribe to Updates</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="flex-grow p-2 rounded-l-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800">
+                            <button class="btn-primary px-4 py-2 rounded-r-lg">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-800 mt-6 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex space-x-4 text-sm text-gray-600 dark:text-gray-400 mb-4 md:mb-0">
+                    <a href="#" class="hover:text-purple-600 dark:hover:text-purple-400">About</a>
+                    <a href="#" class="hover:text-purple-600 dark:hover:text-purple-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-purple-600 dark:hover:text-purple-400">Terms of Service</a>
+                    <a href="#" class="hover:text-purple-600 dark:hover:text-purple-400">Help Center</a>
+                </div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">© 2023 Zirvana Inc. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Mobile Navigation (fixed at bottom) -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-4 py-2 flex justify-between">
+        <a href="#" class="flex flex-col items-center text-purple-500">
+            <i class="fas fa-home"></i>
+            <span class="text-xs mt-1">Home</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-500 dark:text-gray-400">
+            <i class="fas fa-search"></i>
+            <span class="text-xs mt-1">Explore</span>
+        </a>
+        <a href="#" class="flex flex-col items-center p-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <i class="fas fa-plus"></i>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-500 dark:text-gray-400">
+            <i class="fas fa-comment"></i>
+            <span class="text-xs mt-1">Messages</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-500 dark:text-gray-400">
+            <i class="fas fa-user"></i>
+            <span class="text-xs mt-1">Profile</span>
+        </a>
+    </div>
+    
+    <script>
+        // Dark mode toggle functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const toggle = document.querySelector('.toggle');
+        
+        // Check for saved theme preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark-mode');
+            toggle.classList.add('toggle-active');
+            darkModeToggle.checked = true;
+        }
+        
+        // Toggle theme when clicked
+        toggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark-mode');
+            toggle.classList.toggle('toggle-active');
+            
+            // Save preference
+            if (document.documentElement.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+        const mobileNav = document.querySelector('.mobile-nav');
+        
+        mobileNavToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+        
+        // Mood selection
+        const moodItems = document.querySelectorAll('.mood-item');
+        moodItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all moods
+                moodItems.forEach(m => m.classList.remove('active'));
+                // Add active class to selected mood
+                item.classList.add('active');
+            });
+        });
+        
+        // Post interaction (like button)
+        const postButtons = document.querySelectorAll('.post-card .border-t button');
+        postButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    icon.classList.add('text-red-500');
+                    

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirvana - Where Moments Meet Memories</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4eaef 100%);
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #7c3aed, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(90deg, #7c3aed, #3b82f6);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .innovation-card {
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .innovation-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 12px 16px;
+            text-align: center;
+        }
+        
+        .comparison-table th {
+            background-color: #f3f4f6;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 30px;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        
+        .timeline-dot {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(90deg, #7c3aed, #3b82f6);
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tech-card {
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4 px-6 fixed w-full z-10 print:static">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold gradient-text">Zirvana</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="#features" class="text-gray-600 hover:text-purple-600 font-medium">Features</a></li>
+                    <li><a href="#innovations" class="text-gray-600 hover:text-purple-600 font-medium">Innovations</a></li>
+                    <li><a href="#architecture" class="text-gray-600 hover:text-purple-600 font-medium">Architecture</a></li>
+                    <li><a href="#business" class="text-gray-600 hover:text-purple-600 font-medium">Business Model</a></li>
+                    <li><a href="#timeline" class="text-gray-600 hover:text-purple-600 font-medium">Timeline</a></li>
+                </ul>
+            </nav>
+            <div>
+                <button class="gradient-bg text-white px-5 py-2 rounded-full font-medium shadow-md hover:shadow-lg transition duration-300">Join Waitlist</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 md:pt-32 md:pb-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        <span class="gradient-text">Zirvana</span>
+                        <br>Where Moments Meet Memories
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">The next generation social platform that combines the best of Instagram and Snapchat, with innovative features for deeper connections and authentic sharing.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="gradient-bg text-white px-8 py-3 rounded-full font-medium shadow-md hover:shadow-lg transition duration-300">Get Early Access</button>
+                        <button class="bg-white text-purple-600 border border-purple-600 px-8 py-3 rounded-full font-medium shadow-sm hover:shadow-md transition duration-300">Learn More</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="bg-gradient-to-br from-purple-600 to-blue-500 rounded-3xl h-64 w-64 mx-auto"></div>
+                    <div class="absolute top-10 -right-4 bg-white p-6 rounded-2xl shadow-xl">
+                        <p class="font-medium text-purple-600">Content Flexibility</p>
+                        <p class="text-sm text-gray-500">Control your content's lifespan</p>
+                    </div>
+                    <div class="absolute bottom-10 -left-4 bg-white p-6 rounded-2xl shadow-xl">
+                        <p class="font-medium text-blue-600">Enhanced Messaging</p>
+                        <p class="text-sm text-gray-500">Privacy & control at your fingertips</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Gaps Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Market Gaps in Social Media</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Why We Need Zirvana</p>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full comparison-table border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th class="font-semibold text-left">Feature</th>
+                            <th class="font-semibold">Instagram</th>
+                            <th class="font-semibold">Snapchat</th>
+                            <th class="font-semibold bg-purple-50 text-purple-700">Zirvana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-200">
+                            <td class="font-medium text-left">Content Lifespan Control</td>
+                            <td>Limited to Stories (24h) or Posts (permanent)</td>
+                            <td>Primarily temporary content</td>
+                            <td class="bg-purple-50 font-medium text-purple-700">Full user control over content lifespan</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="font-medium text-left">Privacy Controls</td>
+                            <td>Basic account privacy</td>
+                            <td>Focus on disappearing content</td>
+                            <td class="bg-purple-50 font-medium text-purple-700">Granular per-post & message privacy</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="font-medium text-left">Content Discovery</td>
+                            <td>Algorithm-driven Explore page</td>
+                            <td>Discover tab with limited customization</td>
+                            <td class="bg-purple-50 font-medium text-purple-700">Mood & interest-based discovery</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="font-medium text-left">Collaborative Features</td>
+                            <td>Basic collaborative posts</td>
+                            <td>Limited to private sharing</td>
+                            <td class="bg-purple-50 font-medium text-purple-700">Multi-user stories & community spaces</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium text-left">Content Authenticity</td>
+                            <td>No authenticity verification</td>
+                            <td>No authenticity verification</td>
+                            <td class="bg-purple-50 font-medium text-purple-700">Reality Check verification system</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-gray-600 max-w-4xl mx-auto">
+                    Zirvana bridges these gaps by combining the permanence of Instagram with the spontaneity of Snapchat, while adding innovative features that enhance social connection, creativity, and user control.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Platform Features -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Core Platform Features</h2>
+                <p class="text-xl text-gray-600">What Makes Zirvana Special</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Content Flexibility</h3>
+                    <p class="text-gray-700 mb-4">"Moments & Memories"</p>
+                    <p class="text-gray-600">Control your content's lifespan with options for temporary moments or permanent memories. Set time-release transitions and selective visibility for precise audience control.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-comment-dots text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Enhanced Messaging</h3>
+                    <p class="text-gray-700 mb-4">"Zirvana Connect"</p>
+                    <p class="text-gray-600">A unified messaging system with ephemeral and permanent options, rich media support, organized threads, and granular privacy controls.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-compass text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Content Discovery</h3>
+                    <p class="text-gray-700 mb-4">"Explore & Discover"</p>
+                    <p class="text-gray-600">Smart content discovery combining AI curation with user-defined filters. Explore interest channels, local content, and trending creators.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Creative Tools</h3>
+                    <p class="text-gray-700 mb-4">"Creator Studio"</p>
+                    <p class="text-gray-600">Professional-grade editing tools, custom AR filters, collaborative creation options, and AI-assisted content suggestions all in one platform.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Social Engagement</h3>
+                    <p class="text-gray-700 mb-4">"Community Spaces"</p>
+                    <p class="text-gray-600">Join interest-based communities, coordinate events, create collaborative collections, and participate in group activities and challenges.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card bg-white p-8 shadow-md">
+                    <div class="w-14 h-14 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Privacy & Control</h3>
+                    <p class="text-gray-700 mb-4">"Digital Wellbeing"</p>
+                    <p class="text-gray-600">Comprehensive privacy controls, usage insights, scheduled breaks, and content filtering to ensure a healthy digital experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Innovations -->
+    <section id="innovations" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Unique Innovations</h2>
+                <p class="text-xl text-gray-600">Features that set Zirvana apart</p>
+            </div>
+            
+            <div class="mb-10">
+                <p class="text-gray-600 text-center max-w-4xl mx-auto mb-12">
+                    Beyond combining the best of Instagram and Snapchat, Zirvana introduces groundbreaking features that create a truly next-generation social experience:
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Innovation 1 -->
+                <div class="innovation-card p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">Mood-Based Navigation</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Content categorized by emotional tone and mood</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>"How are you feeling today?" feed customization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Color themes and UI elements that adjust to your mood</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Discover content that resonates with your current state</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Innovation 2 -->
+                <div class="innovation-card p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Memory Vault</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Secure, private storage for personal moments</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Time capsule feature to revisit memories years later</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>AI-curated personal highlights based on life events</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>End-to-end encrypted for maximum privacy</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Innovation 3 -->
+                <div class="innovation-card p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Reality Check</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Authenticity verification for unfiltered content</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>"Real moment" badges for unedited photos/videos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Community appreciation system for authentic sharing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Promotes genuine social connection over perfection</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Innovation 4 -->
+                <div class="innovation-card p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-yellow-600 mb-4">Multi-User Stories</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Collaborative story creation with friends in real-time</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Split-screen reactions shown alongside original content</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Story continuation where friends can add sequential content</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Create shared narratives of events and experiences</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Innovation 5 -->
+                <div class="innovation-card p-8 shadow-lg md:col-span-2 md:max-w-lg md:mx-auto">
+                    <h3 class="text-2xl font-bold text-red-600 mb-4">Interest Tokens</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Reward system for quality content creation and authentic engagement</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Tokens can be given to creators you appreciate, fostering meaningful interaction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Redeemable for platform features, charitable donations, or partner benefits</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Creates a vibrant creator economy without traditional monetization pitfalls</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section id="architecture" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Technical Architecture</h2>
+                <p class="text-xl text-gray-600">How Zirvana Works</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6 mb-16">
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">User Clients</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>Mobile App</li>
+                        <li>Web App</li>
+                        <li>API Clients</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">Frontend Services</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>React Native</li>
+                        <li>React.js</li>
+                        <li>WebRTC</li>
+                        <li>WebGL</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">API Gateway</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>Authentication & Routing</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">Core Services</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>User Management</li>
+                        <li>Content Processing</li>
+                        <li>Feed Generation</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">AI & ML Services</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>Recommendation</li>
+                        <li>Computer Vision</li>
+                        <li>Mood Analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">Security & Privacy</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>End-to-End Encryption</li>
+                        <li>Content Expiry Management</li>
+                        <li>Access Control</li>
+                        <li>Audit Logging</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">Data Storage</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>NoSQL Document Store</li>
+                        <li>Time-Series DB</li>
+                        <li>Object Storage</li>
+                        <li>Graph Database</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-card bg-white p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-purple-600">Real-time Sync</h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>CDN</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-server text-purple-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Scalable Infrastructure</h4>
+                    <p class="text-gray-600">Cloud-native microservices architecture allowing horizontal scaling to millions of users</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-lock text-blue-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Privacy-First Design</h4>
+                    <p class="text-gray-600">End-to-end encryption and granular content expiry built into core architecture</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-green-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Real-time Capabilities</h4>
+                    <p class="text-gray-600">WebSocket & MQTT protocols enabling instant messaging and collaborative features</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section id="business" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Business Model & Monetization</h2>
+                <p class="text-xl text-gray-600">How Zirvana Creates Value</p>
+            </div>
+            
+            <div class="mb-10">
+                <p class="text-gray-600 text-center max-w-4xl mx-auto">
+                    Zirvana's business model balances user experience with sustainable revenue streams, avoiding the intrusive advertising and data mining practices of traditional platforms.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Business Model 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-crown text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Zirvana Premium</h3>
+                    <p class="text-gray-600 mb-6">Subscription service offering enhanced features:</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Advanced content creation tools</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Extended Memory Vault storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Priority in content discovery</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Ad-free experience</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Early access to new features</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <p class="text-purple-600 font-semibold">Starting at $4.99/month</p>
+                        <p class="text-gray-500 text-sm">with annual and family plans</p>
+                    </div>
+                </div>
+                
+                <!-- Business Model 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-store text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Creator Marketplace</h3>
+                    <p class="text-gray-600 mb-6">Platform for creators to monetize their work:</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Custom AR filters and effects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Digital assets and templates</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Premium content subscriptions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Direct fan support via Interest Tokens</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <p class="text-purple-600 font-semibold">15% commission</p>
+                        <p class="text-gray-500 text-sm">vs. industry standard 30%</p>
+                    </div>
+                </div>
+                
+                <!-- Business Model 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Brand Partnerships</h3>
+                    <p class="text-gray-600 mb-6">Non-intrusive commercial opportunities:</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Sponsored AR experiences and filters</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Branded community challenges</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Contextual discovery placements</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Integration with Reality Check for authentic marketing</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <p class="text-purple-600 font-semibold">Focus on value-add experiences</p>
+                        <p class="text-gray-500 text-sm">over traditional ads</p>
+                    </div>
+                </div>
+                
+                <!-- Business Model 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Developer Platform</h3>
+                    <p class="text-gray-600 mb-6">Ecosystem for third-party innovation:</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>API access for developers</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Mini-apps within Zirvana</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Integration services for businesses</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Developer tools and analytics</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <p class="text-purple-600 font-semibold">Free and premium tiers</p>
+                        <p class="text-gray-500 text-sm">with revenue sharing</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Metrics -->
+            <div class="text-center mb-10">
+                <h3 class="text-2xl font-bold mb-6">Projected Key Metrics (Year 3)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">75M+</div>
+                        <div class="text-gray-600">Monthly Active Users</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">22%</div>
+                        <div class="text-gray-600">Premium Conversion Rate</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">$142M</div>
+                        <div class="text-gray-600">Annual Revenue</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">4.2M</div>
+                        <div class="text-gray-600">Creator Partners</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Next Steps & Launch Timeline</h2>
+                <p class="text-xl text-gray-600">Bringing Zirvana to Life</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-item flex">
+                    <div class="flex-none mr-6">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex-grow">
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Q3 2023</h3>
+                        <h4 class="text-lg font-semibold mb-3">MVP Development</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Core platform architecture</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Basic content creation & sharing</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Initial UI/UX design testing</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item flex">
+                    <div class="flex-none mr-6">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex-grow">
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Q4 2023</h3>
+                        <h4 class="text-lg font-semibold mb-3">Alpha Testing</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Closed alpha with 1,000 users</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Implement Moments & Memories feature</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Enhanced messaging system</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item flex">
+                    <div class="flex-none mr-6">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex-grow">
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Q1 2024</h3>
+                        <h4 class="text-lg font-semibold mb-3">Beta Launch</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Open beta with 50,000 users</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Integration of all core features</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Creator tools & partnerships</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item flex">
+                    <div class="flex-none mr-6">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex-grow">
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Q2 2024</h3>
+                        <h4 class="text-lg font-semibold mb-3">Public Launch</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Full public availability</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Premium subscription option</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>International rollout (25+ languages)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item flex">
+                    <div class="flex-none mr-6">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md flex-grow">
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Q3-Q4 2024</h3>
+                        <h4 class="text-lg font-semibold mb-3">Expansion</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Developer API platform</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Creator marketplace launch</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Advanced AI feature rollout</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-500 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Transform Social Media?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Join us in creating a more authentic, flexible, and user-focused social experience where moments and memories coexist seamlessly.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transition duration-300">Join Waitlist</button>
+                <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-purple-600 transition duration-300">Request Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between mb-8">
+                <div class="mb-8 md:mb-0">
+                    <h2 class="text-2xl font-bold mb-4">Zirvana</h2>
+                    <p class="text-gray-400 max-w-xs">Where Moments Meet Memories. The next generation social platform for authentic connections.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Platform</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">Features</a></li>
+                            <li><a href="#" class="hover:text-white transition">Security</a></li>
+                            <li><a href="#" class="hover:text-white transition">Roadmap</a></li>
+                            <li><a href="#" class="hover:text-white transition">Beta Program</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Company</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">About</a></li>
+                            <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                            <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                            <li><a href="#" class="hover:text-white transition">Press</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                            <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition">GDPR</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 mb-4 md:mb-0">
+                    &copy; 2023 Zirvana. All rights reserved.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirvana App - Interactive Mockup</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .phone-frame {
+            width: 320px;
+            height: 650px;
+            border: 16px solid #212121;
+            border-radius: 36px;
+            position: relative;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+            overflow-y: auto;
+            background-color: white;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8a2be2, #4364f7);
+        }
+
+        /* Hide scrollbar */
+        .screen::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .screen {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        .hidden-screen {
+            transform: translateX(100%);
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .status-bar {
+            height: 24px;
+            background-color: #212121;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            color: white;
+            font-size: 12px;
+        }
+        
+        /* Navigation bar at bottom */
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #e0e0e0;
+            z-index: 10;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            color: #777;
+        }
+
+        .nav-icon.active {
+            color: #8a2be2;
+        }
+        
+        .header-nav {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            border-bottom: 1px solid #f1f1f1;
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 5;
+        }
+        
+        .content-container {
+            padding-bottom: 70px;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .sent {
+            background-color: #8a2be2;
+            color: white;
+            margin-left: auto;
+            border-top-right-radius: 4px;
+        }
+        
+        .received {
+            background-color: #f1f1f1;
+            color: #212121;
+            border-top-left-radius: 4px;
+        }
+        
+        .tab-button {
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin: 0 5px;
+            font-size: 14px;
+        }
+
+        .tab-button.active {
+            background-color: #8a2be2;
+            color: white;
+        }
+
+        .mood-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+        }
+
+        .app-title {
+            background: linear-gradient(135deg, #8a2be2, #4364f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8a2be2, #4364f7);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Title and Introduction -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 app-title">Zirvana</h1>
+            <h2 class="text-2xl mb-6">Where Moments Meet Memories</h2>
+            <p class="text-lg max-w-3xl mx-auto">
+                Experience the next generation social platform that combines the best of Instagram and Snapchat,
+                with innovative features for deeper connections and authentic sharing.
+            </p>
+        </div>
+
+        <!-- App Mockup -->
+        <div class="flex flex-wrap justify-center items-start gap-16 mb-20">
+            <!-- Phone mockup -->
+            <div class="phone-frame shadow-2xl">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <span>9:41 AM</span>
+                    <div class="flex">
+                        <i class="fas fa-signal mr-2"></i>
+                        <i class="fas fa-wifi mr-2"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+
+                <!-- Main Screen -->
+                <div id="main-screen" class="screen">
+                    <div class="header-nav">
+                        <h2 class="text-lg font-bold app-title">Zirvana</h2>
+                        <div class="flex">
+                            <i class="fas fa-bell mr-4"></i>
+                            <i class="fas fa-comment"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="content-container">
+                        <!-- Story Bar -->
+                        <div class="py-3 overflow-x-auto flex">
+                            <div class="flex flex-col items-center mx-2">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 flex items-center justify-center p-0.5">
+                                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                        <i class="fas fa-plus text-purple-600"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs mt-1">Your story</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center mx-2">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 flex items-center justify-center p-0.5">
+                                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs mt-1">Sarah</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center mx-2">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 flex items-center justify-center p-0.5">
+                                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs mt-1">John</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center mx-2">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 flex items-center justify-center p-0.5">
+                                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs mt-1">Emma</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center mx-2">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 flex items-center justify-center p-0.5">
+                                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <span class="text-xs mt-1">Alex</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mood Section -->
+                        <div class="px-3 py-2 bg-gray-50 mb-4">
+                            <h3 class="text-sm font-medium mb-2">How are you feeling today?</h3>
+                            <div class="flex overflow-x-auto py-2">
+                                <div class="mood-button bg-yellow-100">
+                                    <i class="far fa-smile text-yellow-500 text-xl"></i>
+                                    <span class="text-xs mt-1">Happy</span>
+                                </div>
+                                <div class="mood-button bg-blue-100">
+                                    <i class="far fa-sad-tear text-blue-500 text-xl"></i>
+                                    <span class="text-xs mt-1">Calm</span>
+                                </div>
+                                <div class="mood-button bg-red-100">
+                                    <i class="far fa-angry text-red-500 text-xl"></i>
+                                    <span class="text-xs mt-1">Angry</span>
+                                </div>
+                                <div class="mood-button bg-purple-100">
+                                    <i class="far fa-surprise text-purple-500 text-xl"></i>
+                                    <span class="text-xs mt-1">Excited</span>
+                                </div>
+                                <div class="mood-button bg-gray-100">
+                                    <i class="far fa-meh text-gray-500 text-xl"></i>
+                                    <span class="text-xs mt-1">Neutral</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Feed Post -->
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="flex items-center px-3 py-2">
+                                <div class="w-9 h-9 rounded-full bg-gray-200 mr-2 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold">Sarah Johnson</h4>
+                                    <div class="flex items-center">
+                                        <span class="text-xs text-gray-500">2h ago</span>
+                                        <div class="ml-2 text-xs bg-green-100 text-green-700 px-1 rounded">
+                                            <i class="fas fa-check-circle text-xs mr-1"></i>Reality Check
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ml-auto">
+                                    <i class="fas fa-ellipsis-h text-gray-500"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-200 w-full h-64 flex items-center justify-center" onclick="showScreen('content-flexibility-screen')">
+                                <i class="fas fa-image text-4xl text-gray-400"></i>
+                            </div>
+                            
+                            <div class="px-3 py-2">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex">
+                                        <i class="far fa-heart mr-4 text-lg"></i>
+                                        <i class="far fa-comment mr-4 text-lg"></i>
+                                        <i class="far fa-paper-plane text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <i class="far fa-bookmark text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="text-sm mb-1">
+                                    <span class="font-semibold">124 likes</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-semibold">Sarah Johnson</span>
+                                    <span class="ml-1">Enjoying the sunset at the beach! #nofilter #sunset</span>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1">
+                                    View all 36 comments
+                                </div>
+                            </div>
+                            
+                            <div class="px-3 mt-2 flex justify-between items-center">
+                                <span class="text-xs text-purple-600">This post will expire in 24h</span>
+                                <span class="text-xs text-gray-500">Visible to: Friends</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Another Feed Post -->
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="flex items-center px-3 py-2">
+                                <div class="w-9 h-9 rounded-full bg-gray-200 mr-2 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold">John Smith</h4>
+                                    <span class="text-xs text-gray-500">5h ago</span>
+                                </div>
+                                <div class="ml-auto">
+                                    <i class="fas fa-ellipsis-h text-gray-500"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-200 w-full h-64 flex items-center justify-center">
+                                <i class="fas fa-image text-4xl text-gray-400"></i>
+                            </div>
+                            
+                            <div class="px-3 py-2">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex">
+                                        <i class="fas fa-heart text-red-500 mr-4 text-lg"></i>
+                                        <i class="far fa-comment mr-4 text-lg"></i>
+                                        <i class="far fa-paper-plane text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-bookmark text-gray-700 text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="text-sm mb-1">
+                                    <span class="font-semibold">256 likes</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-semibold">John Smith</span>
+                                    <span class="ml-1">Coffee break with the best view in town!</span>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1">
+                                    View all 42 comments
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-bar">
+                        <div class="nav-icon active" onclick="showScreen('main-screen')">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('explore-screen')">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('create-screen')">
+                            <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('messaging-screen')">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('profile-screen')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Flexibility Screen -->
+                <div id="content-flexibility-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-left mr-4" onclick="showScreen('main-screen')"></i>
+                            <h2 class="text-lg font-medium">Create Post</h2>
+                        </div>
+                        <button class="text-purple-600 font-medium">Share</button>
+                    </div>
+                    
+                    <div class="content-container px-3">
+                        <div class="bg-gray-200 w-full h-64 flex items-center justify-center mb-4">
+                            <i class="fas fa-image text-4xl text-gray-400"></i>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h3 class="text-sm font-medium mb-1">Content Lifespan</h3>
+                            <div class="flex items-center mb-3">
+                                <input type="range" class="w-full" min="1" max="100" value="40">
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500">
+                                <span>Temporary (24h)</span>
+                                <span>1 week</span>
+                                <span>Permanent</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h3 class="text-sm font-medium mb-1">Visibility</h3>
+                            <div class="bg-white border rounded p-2 flex justify-between items-center">
+                                <span>Close Friends</span>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h3 class="text-sm font-medium mb-1">Time Release</h3>
+                            <div class="bg-white border rounded p-2 flex justify-between items-center">
+                                <span>Post now</span>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4 flex items-center">
+                            <input type="checkbox" id="reality-check" class="mr-2">
+                            <label for="reality-check" class="text-sm">Add Reality Check badge (unedited)</label>
+                        </div>
+                        
+                        <div>
+                            <textarea class="w-full border rounded p-2 text-sm" rows="3" placeholder="Write a caption..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Explore/Mood Navigation Screen -->
+                <div id="explore-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <h2 class="text-lg font-medium">Explore</h2>
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    
+                    <div class="content-container">
+                        <div class="flex px-3 my-3">
+                            <div class="bg-gray-100 rounded-full flex items-center px-3 py-2 flex-1">
+                                <i class="fas fa-search text-gray-400 mr-2"></i>
+                                <input type="text" placeholder="Search" class="bg-transparent border-none outline-none w-full text-sm">
+                            </div>
+                        </div>
+                        
+                        <!-- Mood Filter -->
+                        <div class="px-3 py-2">
+                            <h3 class="text-sm font-medium mb-2">Browse by mood</h3>
+                            <div class="flex overflow-x-auto">
+                                <div class="tab-button active">All</div>
+                                <div class="tab-button" onclick="showScreen('mood-screen')">Happy</div>
+                                <div class="tab-button">Calm</div>
+                                <div class="tab-button">Excited</div>
+                                <div class="tab-button">Thoughtful</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Grid Display -->
+                        <div class="grid grid-cols-3 gap-1 mt-2">
+                            <div class="aspect-square bg-gray-200"></div>
+                            <div class="aspect-square bg-gray-300"></div>
+                            <div class="aspect-square bg-gray-200"></div>
+                            <div class="aspect-square bg-gray-300"></div>
+                            <div class="aspect-square bg-gray-200"></div>
+                            <div class="aspect-square bg-gray-300"></div>
+                            <div class="aspect-square bg-gray-200"></div>
+                            <div class="aspect-square bg-gray-300"></div>
+                            <div class="aspect-square bg-gray-200"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-bar">
+                        <div class="nav-icon" onclick="showScreen('main-screen')">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="nav-icon active" onclick="showScreen('explore-screen')">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('create-screen')">
+                            <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('messaging-screen')">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('profile-screen')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mood-Based Content Screen -->
+                <div id="mood-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-left mr-4" onclick="showScreen('explore-screen')"></i>
+                            <h2 class="text-lg font-medium">Happy Content</h2>
+                        </div>
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    
+                    <div class="content-container px-3 py-2">
+                        <div class="mb-4 text-sm">
+                            Content that matches your <span class="font-bold text-yellow-500">Happy</span> mood
+                        </div>
+                        
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="flex items-center py-2">
+                                <div class="w-9 h-9 rounded-full bg-gray-200 mr-2 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold">Emma Wilson</h4>
+                                    <span class="text-xs text-gray-500">1h ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-200 w-full h-64 flex items-center justify-center mb-2">
+                                <i class="fas fa-image text-4xl text-gray-400"></i>
+                            </div>
+                            
+                            <div class="py-2">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex">
+                                        <i class="far fa-heart mr-4 text-lg"></i>
+                                        <i class="far fa-comment mr-4 text-lg"></i>
+                                        <i class="far fa-paper-plane text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-semibold">Emma Wilson</span>
+                                    <span class="ml-1">Beach day with friends! So happy to be here! 🌞🏖️</span>
+                                </div>
+                                <div class="mt-1 text-xs text-yellow-500">
+                                    <i class="fas fa-tag mr-1"></i>Happy moment
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="flex items-center py-2">
+                                <div class="w-9 h-9 rounded-full bg-gray-200 mr-2 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold">Mike Thomas</h4>
+                                    <span class="text-xs text-gray-500">3h ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-200 w-full h-64 flex items-center justify-center mb-2">
+                                <i class="fas fa-image text-4xl text-gray-400"></i>
+                            </div>
+                            
+                            <div class="py-2">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex">
+                                        <i class="far fa-heart mr-4 text-lg"></i>
+                                        <i class="far fa-comment mr-4 text-lg"></i>
+                                        <i class="far fa-paper-plane text-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-semibold">Mike Thomas</span>
+                                    <span class="ml-1">Just got the best news ever! Can't stop smiling! 😄</span>
+                                </div>
+                                <div class="mt-1 text-xs text-yellow-500">
+                                    <i class="fas fa-tag mr-1"></i>Happy moment
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-bar">
+                        <div class="nav-icon" onclick="showScreen('main-screen')">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="nav-icon active" onclick="showScreen('explore-screen')">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('create-screen')">
+                            <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('messaging-screen')">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('profile-screen')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messaging Screen -->
+                <div id="messaging-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <h2 class="text-lg font-medium">Messages</h2>
+                        <div class="flex">
+                            <i class="fas fa-edit mr-4"></i>
+                            <i class="fas fa-filter"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="content-container">
+                        <div class="flex px-3 my-3">
+                            <div class="bg-gray-100 rounded-full flex items-center px-3 py-2 flex-1">
+                                <i class="fas fa-search text-gray-400 mr-2"></i>
+                                <input type="text" placeholder="Search messages" class="bg-transparent border-none outline-none w-full text-sm">
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <div class="flex px-3 py-2">
+                                <div class="tab-button active">All</div>
+                                <div class="tab-button">Unread</div>
+                                <div class="tab-button">Priorities</div>
+                                <div class="tab-button">Archived</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message Threads -->
+                        <div class="border-t border-gray-100">
+                            <div class="flex p-3 border-b border-gray-100 items-center" onclick="showScreen('chat-screen')">
+                                <div class="w-12 h-12 rounded-full bg-gray-200 mr-3 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold">Sarah Johnson</h4>
+                                        <span class="text-xs text-gray-500">2h ago</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <p class="text-sm text-gray-500 truncate">Are we still meeting tomorrow?</p>
+                                        <div class="w-5 h-5 bg-purple-600 rounded-full text-white flex items-center justify-center text-xs">2</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex p-3 border-b border-gray-100 items-center">
+                                <div class="w-12 h-12 rounded-full bg-gray-200 mr-3 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold">John Smith</h4>
+                                        <span class="text-xs text-gray-500">Yesterday</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <p class="text-sm text-gray-500 truncate">Check out this photo I took!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex p-3 border-b border-gray-100 items-center">
+                                <div class="w-12 h-12 rounded-full bg-gray-200 mr-3 flex items-center justify-center">
+                                    <i class="fas fa-users text-gray-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold">Weekend Trip Group</h4>
+                                        <span class="text-xs text-gray-500">2d ago</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <p class="text-sm text-gray-500 truncate">Emma: I'll bring the snacks!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex p-3 border-b border-gray-100 items-center">
+                                <div class="w-12 h-12 rounded-full bg-gray-200 mr-3 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold">Alex Rodriguez</h4>
+                                        <span class="text-xs text-gray-500">3d ago</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <p class="text-sm text-gray-500 truncate">Thanks for the help yesterday!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-bar">
+                        <div class="nav-icon" onclick="showScreen('main-screen')">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('explore-screen')">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('create-screen')">
+                            <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                        </div>
+                        <div class="nav-icon active" onclick="showScreen('messaging-screen')">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('profile-screen')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Screen -->
+                <div id="chat-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-left mr-3" onclick="showScreen('messaging-screen')"></i>
+                            <div class="w-8 h-8 rounded-full bg-gray-200 mr-2 flex items-center justify-center">
+                                <i class="fas fa-user text-gray-400 text-xs"></i>
+                            </div>
+                            <h2 class="text-base font-medium">Sarah Johnson</h2>
+                        </div>
+                        <div class="flex">
+                            <i class="fas fa-phone mr-4"></i>
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="content-container p-3">
+                        <div class="text-center text-xs text-gray-500 my-2">Today, 10:42 AM</div>
+                        
+                        <div class="message-bubble received">
+                            <p>Hey! How's your day going?</p>
+                        </div>
+                        
+                        <div class="message-bubble sent">
+                            <p>Pretty good! Just finished that project I told you about.</p>
+                        </div>
+                        
+                        <div class="message-bubble received">
+                            <p>That's awesome! Can I see it?</p>
+                        </div>
+                        
+                        <div class="message-bubble sent">
+                            <p>Sure! I'll send some photos later.</p>
+                        </div>
+                        
+                        <div class="message-bubble received">
+                            <p>Great! Are we still meeting tomorrow for coffee?</p>
+                        </div>
+                        
+                        <div class="flex items-center my-2">
+                            <div class="text-xs text-purple-600 bg-purple-100 rounded-full px-2 py-1 mr-2">
+                                <i class="fas fa-lock mr-1"></i>This message expires in 24h
+                            </div>
+                        </div>
+                        
+                        <!-- Message Controls -->
+                        <div class="absolute bottom-0 left-0 w-full bg-white border-t p-3">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-plus text-gray-500"></i>
+                                </div>
+                                <div class="flex-1 bg-gray-100 rounded-full px-4 py-2 flex items-center">
+                                    <input type="text" placeholder="Message..." class="bg-transparent border-none outline-none flex-1 text-sm">
+                                    <i class="far fa-smile ml-2 text-gray-500"></i>
+                                </div>
+                                <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center ml-2 text-white">
+                                    <i class="fas fa-paper-plane"></i>
+                                </div>
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs">
+                                <div>
+                                    <label class="flex items-center text-gray-500">
+                                        <input type="checkbox" class="mr-1">
+                                        Disappearing message
+                                    </label>
+                                </div>
+                                <div class="text-purple-600">
+                                    Privacy settings
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Screen with Memory Vault -->
+                <div id="profile-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <h2 class="text-lg font-medium">Profile</h2>
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    
+                    <div class="content-container">
+                        <div class="flex flex-col items-center p-4 border-b border-gray-200">
+                            <div class="w-20 h-20 rounded-full bg-gray-200 mb-2 flex items-center justify-center">
+                                <i class="fas fa-user text-gray-400 text-xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold">Alex Miller</h2>
+                            <p class="text-sm text-gray-500 mb-2">@alexmiller</p>
+                            <button class="text-sm bg-gray-100 px-4 py-1 rounded-full">Edit Profile</button>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="feature-card bg-white p-3 rounded-lg shadow-sm border" onclick="showScreen('memory-vault-screen')">
+                                    <div class="feature-icon bg-purple-100 text-purple-600">
+                                        <i class="fas fa-vault"></i>
+                                    </div>
+                                    <h3 class="text-center font-medium">Memory Vault</h3>
+                                    <p class="text-xs text-gray-500 text-center">Your private memories</p>
+                                </div>
+                                
+                                <div class="feature-card bg-white p-3 rounded-lg shadow-sm border">
+                                    <div class="feature-icon bg-blue-100 text-blue-600">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3 class="text-center font-medium">Communities</h3>
+                                    <p class="text-xs text-gray-500 text-center">Your interest groups</p>
+                                </div>
+                                
+                                <div class="feature-card bg-white p-3 rounded-lg shadow-sm border">
+                                    <div class="feature-icon bg-green-100 text-green-600">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <h3 class="text-center font-medium">Reality Check</h3>
+                                    <p class="text-xs text-gray-500 text-center">Authentic moments</p>
+                                </div>
+                                
+                                <div class="feature-card bg-white p-3 rounded-lg shadow-sm border">
+                                    <div class="feature-icon bg-yellow-100 text-yellow-600">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <h3 class="text-center font-medium">Interest Tokens</h3>
+                                    <p class="text-xs text-gray-500 text-center">45 tokens available</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <h3 class="text-lg font-medium mb-2">Your Content</h3>
+                            
+                            <div class="flex overflow-x-auto mb-4">
+                                <div class="tab-button active">Posts</div>
+                                <div class="tab-button">Memories</div>
+                                <div class="tab-button">Saved</div>
+                                <div class="tab-button">Tagged</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-1">
+                                <div class="aspect-square bg-gray-200"></div>
+                                <div class="aspect-square bg-gray-300"></div>
+                                <div class="aspect-square bg-gray-200"></div>
+                                <div class="aspect-square bg-gray-300"></div>
+                                <div class="aspect-square bg-gray-200"></div>
+                                <div class="aspect-square bg-gray-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-bar">
+                        <div class="nav-icon" onclick="showScreen('main-screen')">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('explore-screen')">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('create-screen')">
+                            <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                        </div>
+                        <div class="nav-icon" onclick="showScreen('messaging-screen')">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <div class="nav-icon active" onclick="showScreen('profile-screen')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Memory Vault Screen -->
+                <div id="memory-vault-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-left mr-4" onclick="showScreen('profile-screen')"></i>
+                            <h2 class="text-lg font-medium">Memory Vault</h2>
+                        </div>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    
+                    <div class="content-container p-4">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 rounded-full gradient-bg mx-auto mb-2 flex items-center justify-center">
+                                <i class="fas fa-vault text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-bold">Your Private Memories</h3>
+                            <p class="text-sm text-gray-500">End-to-end encrypted storage for precious moments</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-medium">Storage Usage</h3>
+                                <span class="text-sm text-gray-500">2.4GB / 5GB</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%;"></div>
+                            </div>
+                            <div class="text-right text-xs text-gray-500 mt-1">
+                                Upgrade for more space
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="font-medium mb-2">Memory Categories</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="border rounded-lg p-3 bg-purple-50">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-medium">Time Capsules</h4>
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full">3</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">Memories that unlock at future dates</p>
+                                </div>
+                                
+                                <div class="border rounded-lg p-3 bg-blue-50">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-medium">Life Events</h4>
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">12</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">Major moments in your life</p>
+                                </div>
+                                
+                                <div class="border rounded-lg p-3 bg-green-50">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-medium">Personal</h4>
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">24</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">Private moments just for you</p>
+                                </div>
+                                
+                                <div class="border rounded-lg p-3 bg-yellow-50">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-medium">AI Highlights</h4>
+                                        <span class="text-xs bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full">7</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">Curated collections by AI</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-medium mb-3">Recent Memories</h3>
+                            <div class="grid grid-cols-3 gap-2 mb-4">
+                                <div class="aspect-square bg-gray-200 rounded-lg"></div>
+                                <div class="aspect-square bg-gray-300 rounded-lg"></div>
+                                <div class="aspect-square bg-gray-200 rounded-lg"></div>
+                            </div>
+                            
+                            <div class="border-t border-gray-200 pt-4">
+                                <button class="w-full py-2 bg-purple-600 text-white rounded-lg">Add new memory</button>
+                                <button class="w-full py-2 bg-white border border-gray-300 text-gray-700 rounded-lg mt-2">Create time capsule</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Create Screen -->
+                <div id="create-screen" class="screen hidden-screen">
+                    <div class="header-nav">
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-left mr-4" onclick="showScreen('main-screen')"></i>
+                            <h2 class="text-lg font-medium">Create</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="content-container p-4">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="feature-card bg-white p-4 rounded-lg shadow-sm border text-center">
+                                <i class="fas fa-camera text-3xl text-purple-600 mb-3"></i>
+                                <h3 class="font-medium">Post</h3>
+                                <p class="text-xs text-gray-500">Share photos or videos</p>
+                            </div>
+                            
+                            <div class="feature-card bg-white p-4 rounded-lg shadow-sm border text-center">
+                                <i class="fas fa-film text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-medium">Story</h3>
+                                <p class="text-xs text-gray-500">Temporary content</p>
+                            </div>
+                            
+                            <div class="feature-card bg-white p-4 rounded-lg shadow-sm border text-center">
+                                <i class="fas fa-clock text-3xl text-green-600 mb-3"></i>
+                                <h3 class="font-medium">Time Capsule</h3>
+                                <p class="text-xs text-gray-500">Future memories</p>
+                            </div>
+                            
+                            <div class="feature-card bg-white p-4 rounded-lg shadow-sm border text-center">
+                                <i class="fas fa-users text-3xl text-yellow-600 mb-3"></i>
+                                <h3 class="font-medium">Collaborative</h3>
+                                <p class="text-xs text-gray-500">Create with friends</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-200 pt-4">
+                            <h3 class="font-medium mb-3">Creative Tools</h3>
+                            
+                            <div class="bg-white border rounded-lg p-3 mb-3">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                        <i class="fas fa-wand-magic-sparkles text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">Creator Studio</h4>
+                                        <p class="text-xs text-gray-500">Pro editing tools</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right ml-auto text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border rounded-lg p-3 mb-3">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                        <i class="fas fa-face-smile text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">AR Filters</h4>
+                                        <p class="text-xs text-gray-500">Create custom effects</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right ml-auto text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                        <i class="fas fa-robot text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">AI Assistant</h4>
+                                        <p class="text-xs text-gray-500">Content suggestions</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right ml-auto text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature Description Column -->
+            <div class="max-w-lg">
+                <h3 class="text-2xl font-bold mb-4 app-title">Key Features</h3>
+                
+                <div class="bg-white rounded-lg shadow-md p-5 mb-6">
+                    <h4 class="text-xl font-bold mb-3">Content Flexibility</h4>
+                    <p class="mb-4">Control your content's lifespan with options for temporary moments (24 hours) or permanent memories. Set time-release transitions and selective visibility.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Moment Mode: Temporary content that disappears after a set time</li>
+                        <li class="mb-2">Memory Mode: Permanent posts for meaningful moments</li>
+                        <li class="mb-2">Time-release options: Schedule when content becomes visible</li>
+                        <li>Granular privacy controls for each post</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5 mb-6">
+                    <h4 class="text-xl font-bold mb-3">Enhanced Messaging</h4>
+                    <p class="mb-4">A unified messaging system with ephemeral and permanent options, rich media support, organized threads, and privacy controls.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Disappearing messages with customizable timers</li>
+                        <li class="mb-2">End-to-end encryption for maximum privacy</li>
+                        <li class="mb-2">Rich media sharing with inline playback</li>
+                        <li>Message organization with priority filters</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5 mb-6">
+                    <h4 class="text-xl font-bold mb-3">Mood Navigation</h4>
+                    <p class="mb-4">Content that matches how you feel. Browse posts filtered by emotional tone and mood.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Mood-based content discovery</li>
+                        <li class="mb-2">"How are you feeling today?" feed customization</li>
+                        <li class="mb-2">Color themes that adjust to your mood</li>
+                        <li>Find content that resonates with your current state</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5 mb-6">
+                    <h4 class="text-xl font-bold mb-3">Memory Vault</h4>
+                    <p class="mb-4">Secure, private storage for personal moments with features to revisit and organize your most precious memories.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">End-to-end encrypted private storage</li>
+                        <li class="mb-2">Time capsule feature for future viewing</li>
+                        <li class="mb-2">AI-curated personal highlights</li>
+                        <li>Organized by life events and categories</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5 mb-6">
+                    <h4 class="text-xl font-bold mb-3">Reality Check</h4>
+                    <p class="mb-4">Authenticity verification system that promotes genuine social connection over perfection.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Verification badges for unedited photos/videos</li>
+                        <li class="mb-2">Community appreciation for authentic sharing</li>
+                        <li class="mb-2">Promotes genuine social connection</li>
+                        <li>Counterbalance to heavily filtered content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Technical Info -->
+        <div class="mt-16 mb-20">
+            <h2 class="text-3xl font-bold text-center mb-10 app-title">How Zirvana Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-xl font-bold mb-4">Technical Architecture</h3>
+                    <p class="mb-4">Zirvana is built on a modern, cloud-native microservices architecture that ensures security, performance, and scalability.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">React Native mobile applications</li>
+                        <li class="mb-2">End-to-end encryption for messages and private content</li>
+                        <li class="mb-2">AI-powered recommendation and mood analysis</li>
+                        <li class="mb-2">Real-time capabilities using WebSockets</li>
+                        <li>Horizontal scaling to support millions of users</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-xl font-bold mb-4">Business Model</h3>
+                    <p class="mb-4">Zirvana's business model balances user experience with sustainable revenue streams, avoiding intrusive advertising.</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Zirvana Premium subscription ($4.99/month)</li>
+                        <li class="mb-2">Creator Marketplace with 15% commission</li>
+                        <li class="mb-2">Non-intrusive brand partnerships</li>
+                        <li class="mb-2">Developer Platform with API access</li>
+                        <li>Interest Tokens reward system</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-xl font-bold mb-4">Launch Timeline</h3>
+                    <p class="mb-4">Zirvana's development and launch roadmap:</p>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li class="mb-2">Q3 2023: MVP Development</li>
+                        <li class="mb-2">Q4 2023: Alpha Testing (1,000 users)</li>
+                        <li class="mb-2">Q1 2024: Beta Launch (50,000 users)</li>
+                        <li class="mb-2">Q2 2024: Public Launch</li>
+                        <li>Q3-Q4 2024: Expansion & API platform</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="text-center py-16 px-4 rounded-xl gradient-bg text-white max-w-4xl mx-auto mb-20">
+            <h2 class="text-3xl font-bold mb-4">Ready to Transform Social Media?</h2>
+            <p class="text-xl mb-8">Join us in creating a more authentic, flexible, and user-focused social experience where moments and memories coexist seamlessly.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-bold text-lg">Join Waitlist</button>
+                <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-lg">Learn More</button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 mb-10">
+            <p>&copy; 2023 Zirvana. All rights reserved.</p>
+            <p class="mt-2">Where Moments Meet Memories</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showScreen(screenId) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.add('hidden-screen');
+            });
+            
+            // Show the selected screen
+            const selectedScreen = document.getElementById(screenId);
+            selectedScreen.classList.remove('hidden-screen');
+            
+            // Update active nav icons
+            const navIcons = document.querySelectorAll('.nav-icon');
+            navIcons.forEach(icon => {
+                icon.classList.remove('active');
+            });
+            
+            // If we're on a main screen (not a sub-screen), activate the right nav icon
+            if (['main-screen', 'explore-screen', 'create-screen', 'messaging-screen', 'profile-screen'].includes(screenId)) {
+                const activeNavs = document.querySelectorAll(`.nav-icon[onclick="showScreen('${screenId}')"]`);
+                activeNavs.forEach(nav => {
+                    nav.classList.add('active');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
